@@ -1559,6 +1559,7 @@ footer{background:var(--ink);border-top:0.5px solid var(--rule)}
     <button class="nl" id="nl-design" onclick="go('design')"><span class="nl-dot"></span>Design</button>
     <button class="nl" id="nl-about" onclick="go('about')"><span class="nl-dot"></span>About</button>
     <button class="nl" id="nl-contact" onclick="go('contact')"><span class="nl-dot"></span>Contact</button>
+    <a class="nl" id="nl-landing" href="/landing/" aria-label="One-page overview" style="text-decoration:none"><span class="nl-dot"></span>...</a>
   </div>
 
   <!-- Horizontal dropdown panels — positioned absolute inside #nav -->
@@ -3177,6 +3178,12 @@ function mobMenu(){
     b.onclick=()=>go(pg.toLowerCase());
     m.appendChild(b);
   });
+  const lk=document.createElement('a');
+  lk.href='/landing/';
+  lk.textContent='...';
+  lk.setAttribute('aria-label','One-page overview');
+  lk.style.cssText='padding:1rem 2rem;border-bottom:0.5px solid rgba(255,255,255,0.06);font-family:"DM Mono",monospace;font-size:0.65rem;letter-spacing:0.14em;color:rgba(255,255,255,0.6);text-decoration:none';
+  m.appendChild(lk);
   document.body.appendChild(m);
 }
 

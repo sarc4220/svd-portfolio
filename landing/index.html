@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SVD Studio · Environmental design &amp; visualisation</title>
+<meta name="description" content="A small design studio founded by Sebastian Victor Dawber: environmental analysis, daylight studies, concept design and visualisation.">
+<link rel="preload" as="image" href="img/hero.jpg">
+<style>
+/* One page, one stylesheet, no web fonts, no scripts. Rename "SVD Studio" (4 places) when the new name is chosen. */
+:root{--ink:#0D1B2E;--ink-2:#3F4C5C;--ink-3:#56657A;--paper:#F3EEE4;--paper-2:#EAE3D6;--line:#D9D1C2;--pale:#CDD6E0;--pale-2:#A9B8C9;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}
+img{display:block;max-width:100%}
+a{color:var(--ink)}a:hover{color:#3B5578}
+:focus-visible{outline:2px solid #3B5578;outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.kick{margin:0 0 12px;font:500 13px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0}
+h2{font-size:clamp(32px,3.6vw,48px);line-height:1.1}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;background:var(--paper);padding:8px 12px;z-index:9}
+
+/* header */
+header{border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;padding-bottom:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:40px;height:40px;border:1.5px solid var(--ink);display:grid;place-items:center;font:15px var(--serif);letter-spacing:.02em}
+.name{font:500 13px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+nav a{display:inline-block;padding:12px 12px;text-decoration:none;font-size:15px}
+.btn{display:inline-block;padding:13px 22px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600}
+.btn:hover{background:#1F3350;color:var(--paper)}
+nav .btn{padding:12px 18px;margin-left:6px}
+
+/* hero */
+.hero{background:var(--ink);color:var(--paper)}
+.hero .wrap{display:flex;flex-wrap:wrap;padding:0}
+.hero-copy{flex:1 1 420px;padding:80px 28px 64px;display:flex;flex-direction:column;justify-content:center;gap:22px}
+.hero .kick{color:var(--pale-2);margin:0}
+h1{font-size:clamp(42px,5vw,72px);line-height:1.03}
+.lede{margin:0;max-width:520px;font-size:18px;color:var(--pale)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.ctas .btn{background:var(--paper);color:var(--ink)}
+.ghost{display:inline-block;padding:12px 21px;border:1px solid #6F829A;color:var(--paper);text-decoration:none}
+.ghost:hover{color:var(--paper);border-color:var(--paper)}
+.hero figure{flex:1 1 520px;margin:0;position:relative;min-height:440px;background:#1F3350}
+.hero figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero figcaption{position:absolute;left:16px;bottom:16px;padding:7px 11px;background:rgba(13,27,46,.85);font:12px var(--mono);letter-spacing:.08em;color:#E6ECF2}
+
+/* services */
+.services{padding:88px 0 72px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:40px}
+.head p.note{margin:0;max-width:380px;color:var(--ink-2)}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.grid4 article{background:var(--paper);padding:30px 26px;display:flex;flex-direction:column;gap:12px}
+.num{font:13px var(--mono);color:var(--ink-3)}
+.grid4 h3{font-size:26px;line-height:1.15;font-weight:500}
+.grid4 p{margin:0;color:var(--ink-2)}
+.grid4 .used{margin-top:auto;font:12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+
+/* work */
+.work{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:80px 0 88px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:40px 28px}
+.card{display:flex;flex-direction:column;gap:12px}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--line)}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.tag{padding:3px 10px;border:1px solid var(--ink);font:12px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.yr{font:13px var(--mono);color:var(--ink-3)}
+.card h3{font-size:28px;line-height:1.1;font-weight:500}
+.card p{margin:0;color:var(--ink-2)}
+.card .credit{font-size:14px;color:var(--ink-3)}
+.more{margin:48px 0 0}
+
+/* process */
+.process{padding:88px 0 72px}
+.steps{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
+.steps li{border-top:2px solid var(--ink);padding-top:18px}
+.steps h3{font:600 19px/1.3 var(--sans);margin:6px 0}
+.steps p{margin:0;color:var(--ink-2)}
+
+/* studio */
+.studio{background:var(--ink);color:var(--paper);padding:88px 0}
+.studio .kick{color:var(--pale-2)}
+.studio .lede{max-width:680px;margin:20px 0 0}
+dl{margin:36px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px 40px}
+dt{font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--pale-2)}
+dd{margin:6px 0 0}
+.studio a{color:var(--paper)}
+
+/* contact */
+.contact{padding:88px 0}
+.contact .wrap{display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start;justify-content:space-between}
+.contact .intro{flex:1 1 420px;display:flex;flex-direction:column;gap:18px}
+.contact .intro p{margin:0;color:var(--ink-2);max-width:520px}
+.lines{flex:0 1 420px;display:flex;flex-direction:column;gap:22px;border-top:2px solid var(--ink);padding-top:22px}
+.lines span{display:block;font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.lines a{font-size:20px}
+
+footer{background:var(--ink);color:var(--pale);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;padding-top:36px;padding-bottom:36px}
+footer a{color:var(--paper)}
+footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
+
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  nav{width:100%;display:flex;flex-wrap:wrap}
+  nav a{padding:10px 10px 10px 0;margin-right:8px}
+  nav .btn{margin-left:0;padding:10px 14px}
+  .hero-copy{padding:56px 20px 44px}
+  .hero figure{min-height:300px}
+  .services,.process,.contact{padding:64px 0}
+  .work,.studio{padding:64px 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="SVD Studio, back to top">
+      <span class="mark" aria-hidden="true">SVD</span>
+      <span class="name">SVD Studio</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#studio">Studio</a>
+      <a class="btn" href="#contact">Discuss a project</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="kick">Environmental design &amp; visualisation · UK</p>
+      <h1>Design shaped by <em>daylight</em>, <em>data</em> and material.</h1>
+      <p class="lede">A small design studio founded by Sebastian Victor Dawber. Environmental analysis, concept design and clear visuals, so ideas can be tested early.</p>
+      <div class="ctas">
+        <a class="btn" href="#contact">Discuss a project</a>
+        <a class="ghost" href="#work">See the work</a>
+      </div>
+    </div>
+    <figure>
+      <img src="img/hero.jpg" width="1400" height="788" alt="Aerial render of the TrEES treehouse rising out of a dense tree canopy" fetchpriority="high">
+      <figcaption>TrEES · Competition entry · 2025</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="kick">Services</p>
+        <h2>What the studio does</h2>
+      </div>
+      <p class="note">Each service names the projects where it was used.</p>
+    </div>
+    <div class="grid4">
+      <article><span class="num">01</span><h3>Environmental analysis</h3><p>Air-quality, solar and climate data turned into design decisions, using Python, Grasshopper and Ladybug.</p><p class="used">Used in: TrEES, Yin Yang</p></article>
+      <article><span class="num">02</span><h3>Daylight &amp; shadow studies</h3><p>Sun-path, overshadowing and daylight modelling across the seasons, presented clearly.</p><p class="used">Used in: Yin Yang, Back to Basics</p></article>
+      <article><span class="num">03</span><h3>Concept &amp; feasibility</h3><p>Early massing, layouts and material strategy, so viability is clear before a project is committed.</p><p class="used">Used in: Off-Grid Home, WY Pavilion</p></article>
+      <article><span class="num">04</span><h3>Visualisation</h3><p>Renders and diagrams that explain a scheme to clients, investors and planners.</p><p class="used">Used in: TrEES, Off-Grid Home, Coliving</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="kick">Selected work</p>
+        <h2>Competition, professional and academic projects</h2>
+      </div>
+      <p class="note">Each project says what it was and where it was produced.</p>
+    </div>
+    <div class="cards">
+      <article class="card"><img src="img/trees.jpg" width="800" height="450" loading="lazy" alt="Aerial render of the TrEES treehouse in a tree canopy"><div class="meta"><span class="tag">Competition</span><span class="yr">2025</span></div><h3>TrEES</h3><p>An off-grid treehouse for two, raised above the city’s PM2.5 pollution line. Height and form come from DEFRA air-quality data processed in Python.</p><p class="credit">Independent competition entry</p></article>
+      <article class="card"><img src="img/offgrid.jpg" width="800" height="428" loading="lazy" alt="Exterior render of the Off-Grid Home"><div class="meta"><span class="tag">Competition</span><span class="yr">2023</span></div><h3>Off-Grid Home</h3><p>A self-sufficient 37 m² dwelling that makes its own energy, collects its own water and treats its own waste.</p><p class="credit">Independent competition entry</p></article>
+      <article class="card"><img src="img/b2b.jpg" width="800" height="402" loading="lazy" alt="Perspective render of the Back to Basics housing scheme"><div class="meta"><span class="tag">Academic · Thesis</span><span class="yr">2019–20</span></div><h3>Back to Basics</h3><p>Mixed-use social housing in plant-based materials, proposed as a regeneration strategy for a deprived urban area.</p><p class="credit">Final-year thesis, University of Westminster</p></article>
+      <article class="card"><img src="img/coliving.jpg" width="800" height="422" loading="lazy" alt="Aerial view of the Coliving work complex for artisans"><div class="meta"><span class="tag">Live brief</span><span class="yr">2023</span></div><h3>Coliving</h3><p>Co-living and workspace for artisans, designed within a seven-day brief.</p><p class="credit">Interview task for EPA Studio</p></article>
+      <article class="card"><img src="img/wy.jpg" width="800" height="565" loading="lazy" alt="Massing study for the WY temporary pavilion"><div class="meta"><span class="tag">Professional</span><span class="yr">2025</span></div><h3>WY Pavilion</h3><p>Massing options and concept design for a temporary pavilion.</p><p class="credit">Professional work</p></article>
+      <article class="card"><img src="img/yinyang.jpg" width="800" height="565" loading="lazy" alt="Light concrete south façade of the Yin Yang artist housing"><div class="meta"><span class="tag">Academic</span><span class="yr">2018–19</span></div><h3>Yin Yang</h3><p>Artist housing whose façade was shaped by Ladybug daylight analysis.</p><p class="credit">Year 2 studio, University of Westminster</p></article>
+      <article class="card"><img src="img/landscape.jpg" width="800" height="800" loading="lazy" alt="Site survey model for the Landscape study"><div class="meta"><span class="tag">Short course</span><span class="yr">2022–23</span></div><h3>Landscape</h3><p>Site survey and landscape design study.</p><p class="credit">Landscape architecture short course</p></article>
+      <article class="card"><img src="img/schold.jpg" width="800" height="800" loading="lazy" alt="Adaptive modular school structure"><div class="meta"><span class="tag">Early study</span><span class="yr">2017–18</span></div><h3>Schold</h3><p>An adaptive modular school that responds to noise, daylight and wind.</p><p class="credit">Year 1 studio, University of Westminster</p></article>
+      <article class="card"><img src="img/together.jpg" width="800" height="566" loading="lazy" alt="Artist residency model in timber and concrete"><div class="meta"><span class="tag">Early study</span><span class="yr">2017–18</span></div><h3>Together</h3><p>An artist residency, its form found through timber and concrete mould-making.</p><p class="credit">Year 1 studio, University of Westminster</p></article>
+    </div>
+    <p class="more"><a class="btn" href="https://www.sebastianvictordawber.co/">Full project pages and documents</a></p>
+  </div>
+</section>
+
+<section class="process" aria-labelledby="process-h">
+  <div class="wrap">
+    <p class="kick">How a project runs</p>
+    <h2 id="process-h">Evidence first, then design</h2>
+    <ol class="steps">
+      <li><span class="num">01</span><h3>Brief &amp; site</h3><p>A call to understand the site, constraints, budget and what planning will expect.</p></li>
+      <li><span class="num">02</span><h3>Analysis</h3><p>Daylight, sun path, overshadowing and environmental data, modelled before any form is fixed.</p></li>
+      <li><span class="num">03</span><h3>Design</h3><p>Concept options tested against that evidence in Rhino, Grasshopper and Revit.</p></li>
+      <li><span class="num">04</span><h3>Deliver</h3><p>Drawings, a short report and visuals ready for clients, investors or a planning submission.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="studio" id="studio">
+  <div class="wrap">
+    <p class="kick">The studio</p>
+    <h2>Sebastian Victor Dawber, founder</h2>
+    <p class="lede">Architectural &amp; environmental designer (RIBA/ARB Part 1). Works where performance analysis meets design: using Python and live environmental data to shape form, and plant-based materials to cut embodied carbon.</p>
+    <dl>
+      <div><dt>Education</dt><dd>BSc Architecture &amp; Environmental Design, University of Westminster</dd></div>
+      <div><dt>Published</dt><dd><a href="https://surveyoflondon.org/map/user/232/content/">Drawings in the Survey of London</a></dd></div>
+      <div><dt>Tools</dt><dd>Rhino, Grasshopper, Python, IES VE, Ladybug, Revit, AutoCAD, D5 Render, V-Ray</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="intro">
+      <p class="kick">Contact</p>
+      <h2>Tell me about your project</h2>
+      <p>New commissions and collaborations with other practices are both welcome. Send a few lines about the site, what you need and when.</p>
+      <p><a class="btn" href="mailto:svdawber@outlook.com?subject=Project%20enquiry">Email the studio</a></p>
+    </div>
+    <div class="lines">
+      <p style="margin:0"><span>Email</span><a href="mailto:svdawber@outlook.com">svdawber@outlook.com</a></p>
+      <p style="margin:0"><span>LinkedIn</span><a href="https://www.linkedin.com/in/sebastian-dawber">sebastian-dawber</a></p>
+      <p style="margin:0"><span>Instagram</span><a href="https://www.instagram.com/sarc_studio/">@sarc_studio</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>SVD Studio · Environmental &amp; architectural design</span>
+    <span class="links"><a href="#top">Back to top</a><span>© 2026 SVD Studio</span></span>
+  </div>
+</footer>
+</body>
+</html>
