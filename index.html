@@ -897,12 +897,17 @@ footer{background:var(--ink);border-top:0.5px solid var(--rule)}
 .pd-el{font-family:'DM Mono',monospace;font-size:0.46rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-4);margin-bottom:0.18rem}
 .pd-ev{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:400;color:var(--green)}
 
-.pd-gal{padding:3rem 2.5rem}
-.pd-gg{display:flex;flex-direction:column;gap:1rem}
-.pd-gr{display:flex;gap:1rem;align-items:flex-start}
-.pd-gr .pd-gi{flex:1 1 0;min-width:0}
-.pd-gr.stack{flex-direction:column;align-items:stretch}
-.pd-gr.stack .pd-gi{flex:none}
+.pd-gal{padding:3rem 2.5rem;container-type:inline-size}
+/* Gallery: 2 columns. One row = column width / 1.5, so every landscape frame is 3:2 and every
+   portrait frame (2 rows) is ~3:4 at any screen width. Positions are set by pdLayout(). */
+.pd-gg{display:grid;grid-template-columns:1fr 1fr;gap:1rem;grid-auto-rows:20vw;grid-auto-rows:calc((100cqw - 1rem) / 2 / 1.5)}
+.pd-gi[data-i]{grid-column:var(--c);grid-row:var(--r) / span var(--s)}
+.pd-gi{position:relative;overflow:hidden;min-height:0}
+.pd-gi img{width:100%;height:100%;object-fit:cover;display:block}
+.pd-zoom{position:absolute;right:0.6rem;bottom:0.6rem;display:flex;align-items:center;gap:0.4rem;padding:0.45rem 0.65rem;background:rgba(17,18,8,0.72);color:var(--white);border:0.5px solid rgba(255,255,255,0.18);font-family:'DM Mono',monospace;font-size:0.52rem;letter-spacing:0.16em;text-transform:uppercase;cursor:zoom-in;opacity:0;transition:opacity 0.25s}
+.pd-zoom span{font-size:0.8rem;letter-spacing:0}
+.pd-gi:hover .pd-zoom,.pd-zoom:focus-visible{opacity:1}
+@media(hover:none){.pd-zoom{opacity:1}}
 .pd-gp{display:contents}
 .pd-gi{cursor:zoom-in;background-color:var(--bg-3);background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:30px 30px}
 .pd-gi-i{transition:filter 0.3s}
@@ -1536,9 +1541,9 @@ footer{background:var(--ink);border-top:0.5px solid var(--rule)}
   .pss-dots{flex-direction:row;top:auto;bottom:1rem;left:50%;transform:translateX(-50%)}
   .pd-hero{height:45vh}
   .pd-env{grid-template-columns:1fr}
-  .pd-gg,.pd-gr{gap:0.75rem}
-  .pd-gr{flex-direction:column;align-items:stretch}
-  .pd-gr .pd-gi{flex:none}
+  .pd-gg{grid-template-columns:1fr;gap:0.75rem;grid-auto-rows:60vw;grid-auto-rows:calc(100cqw / 1.5)}
+  .pd-gi[data-i]{grid-column:auto;grid-row:span 1}
+  .pd-gi[data-i].pt{grid-row:span 2}
   .pr-thumb{width:120px;height:88px}
 }
 </style>
@@ -3053,23 +3058,49 @@ function docLabel(path){
 
 // Project detail
 let lbImgs=[],lbIdx=0;
-// Gallery pairs: size each image by its aspect ratio so both share one height (no empty space under the shorter one).
-// If one image would end up very narrow (a tall sheet next to a wide render), stack the pair instead.
+// Gallery images that are portrait (taller than wide). Known up front so the layout doesn't jump while images load;
+// any image not listed is checked when it loads and the gallery re-flows if needed.
+const PD_PORTRAIT=new Set(['Projects/1_TREEs/1_TREEs_001_FINALE_ALL-01.jpg','Projects/1_TREEs/1_TREEs_011_Poster-01.jpg','Projects/1_TREEs/1_TREEs_005_Treehouse_24_map_001_-_v002-_topography.png','Projects/1_TREEs/1_TREEs_019_tree24_land_mapping_analysis_v002.jpg','Projects/1_TREEs/1_TREEs_020_tree24_plant_theory_work-01.jpg','Projects/1_TREEs/1_TREEs_022_treehouse_perspective_section_drawing_FINAL_v003.jpg','Projects/2_B2B/2_B2B_012_Mapping_template_-_008_002_template.jpg','Projects/2_B2B/2_B2B_013_Poster_B2B.jpg','Projects/2_B2B/2_B2B_006_Startegy_axo.jpg','Projects/2_B2B/2_B2B_001_Startegy.jpg','Projects/2_B2B/2_B2B_015_Technical_dimensions_v005.jpg','Projects/2_B2B/2_B2B_002_Timeline_3.jpg','Projects/2_B2B/2_B2B_007_breathable_wall.png','Projects/2_B2B/2_B2B_016_building_diagrams-01.jpg','Projects/2_B2B/2_B2B_003_design_developement_1_b2b..png','Projects/2_B2B/2_B2B_004_design_developement_2_b2b.png','Projects/2_B2B/2_B2B_017_mix_uses.jpg','Projects/2_B2B/2_B2B_005_perspective_2.jpg','Projects/2_B2B/2_B2B_018_plant_structure.jpg','Projects/2_B2B/2_B2B_019_wall_startegies.jpg','Projects/3_Offgrid/3_Offgrid_010_network_map.jpg','Projects/4_co_living/4_co_living_003_Axonometric.jpg','Projects/4_co_living/4_co_living_004_Design_developement.png','Projects/4_co_living/4_co_living_005_Micro_analysis.jpg','Projects/4_co_living/4_co_living_006_Precedents.jpg','Projects/4_co_living/4_co_living_008_macro_analysis.jpg','Projects/5_Landscape/5_Landscape_019_Model_CloseUp_Edit_01.jpg','Projects/5_Landscape/5_Landscape_020_Model_CloseUp_Edit_02.jpg','Projects/5_Landscape/5_Landscape_022_Model_Overall_Edit_01.jpg','Projects/5_Landscape/5_Landscape_023_Model_Overall_Edit_02.jpg','Projects/7_Together/7_Together_001_IMG_6960_2.jpg','Projects/7_Together/7_Together_002_IMG_6961_2.jpg','Projects/7_Together/7_Together_003_IMG_6962_2.jpg','Projects/7_Together/7_Together_006_Photo_09-03-2018_15_13_221.jpg','Projects/7_Together/7_Together_009_Scan_1.jpeg','Projects/7_Together/7_Together_010_Scan_2.jpeg','Projects/7_Together/7_Together_011_Scan_3.jpeg','Projects/7_Together/7_Together_012_Scan_4.jpeg','Projects/7_Together/7_Together_013_Scan_5.jpeg','Projects/7_Together/7_Together_014_Scan.jpeg','Projects/7_Together/7_Together_015_Screen_Shot_2022-11-21_at_15.57.27.jpg','Projects/7_Together/7_Together_016_Screen_Shot_2022-11-21_at_15.57.37.jpg','Projects/7_Together/7_Together_022_Screen_Shot_2022-11-21_at_16.09.46.jpg','Projects/7_Together/7_Together_023_Screen_Shot_2022-11-21_at_16.09.56.jpg','Projects/8_Ying%20Yang/8_Ying_Yang_018_all_floors.jpg','Projects/8_Ying%20Yang/8_Ying_Yang_016_concept_montage.jpg','Projects/8_Ying%20Yang/8_Ying_Yang_012_design_developement_1_yingyang..jpg','Projects/9_schold/9_schold_004_SUN-01.jpg','Projects/9_schold/9_schold_005_Scan_1.jpeg','Projects/9_schold/9_schold_006_Scan_2_2.jpeg','Projects/9_schold/9_schold_023_Scan_2.jpeg','Projects/9_schold/9_schold_007_Scan_3_2.jpeg','Projects/9_schold/9_schold_024_Scan_3_3.jpeg','Projects/9_schold/9_schold_009_Scan_4_2.jpeg','Projects/9_schold/9_schold_011_Scan_5.jpeg','Projects/9_schold/9_schold_012_Scan_6.jpeg','Projects/9_schold/9_schold_020_wind-01.jpg']);
+// Place gallery frames in 2 columns with no empty space: landscape = 1 row, portrait = 2 rows.
+// (On phones the gallery is one column and frames follow the same reading order.)
+// Images fill two columns in order (each goes to the shorter column). If the columns end at different heights,
+// a portrait near the end of the taller column swaps with a landscape near the end of the shorter one.
+// With an odd number of landscapes, the last one closes the gallery full width (still 3:2).
+function pdLayout(gg){
+  if(!gg)return;
+  const cells=[...gg.querySelectorAll('.pd-gi[data-i]')].sort((a,b)=>a.dataset.i-b.dataset.i);
+  const isP=c=>c.classList.contains('pt'),u=c=>isP(c)?2:1;
+  cells.forEach(c=>c.classList.remove('big'));
+  const Ls=cells.filter(c=>!isP(c));
+  const big=Ls.length%2?Ls[Ls.length-1]:null;
+  const col=[[],[]],h=[0,0];
+  cells.forEach(c=>{if(c===big)return;const s=h[0]<=h[1]?0:1;col[s].push(c);h[s]+=u(c);});
+  while(Math.abs(h[0]-h[1])>=2){
+    const t=h[0]>h[1]?0:1,s=1-t;
+    const pi=col[t].map(isP).lastIndexOf(true),li=col[s].map(c=>!isP(c)).lastIndexOf(true);
+    if(pi<0||li<0)break;
+    const P=col[t][pi];col[t][pi]=col[s][li];col[s][li]=P;h[t]--;h[s]++;
+  }
+  const out=[];
+  col.forEach((list,k)=>{let r=1;list.forEach(c=>{c.style.setProperty('--c',k+1);c.style.setProperty('--r',r);c.style.setProperty('--s',u(c));out.push([r,k,c]);r+=u(c);});});
+  out.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  const ordered=out.map(x=>x[2]);
+  if(big){big.classList.add('big');big.style.setProperty('--c','1 / -1');big.style.setProperty('--r',Math.max(h[0],h[1])+1);big.style.setProperty('--s',2);ordered.push(big);}
+  ordered.forEach(c=>gg.appendChild(c));
+}
 function pdFit(im){
   im.classList.add('img-loaded');
-  const c=im.parentNode,r=c.parentNode;
-  if(!r||r.children.length<2)return;
-  c.dataset.ar=im.naturalWidth/im.naturalHeight;
-  const ars=[...r.children].map(x=>parseFloat(x.dataset.ar));
-  if(ars.some(isNaN))return;
-  if(Math.min(...ars)/(ars[0]+ars[1])<0.28){r.classList.add('stack');return;}
-  [...r.children].forEach((x,k)=>x.style.flexGrow=ars[k]);
+  const c=im.closest('.pd-gi'),pt=im.naturalWidth<im.naturalHeight;
+  if(c&&pt!==c.classList.contains('pt')){c.classList.toggle('pt',pt);pdLayout(c.parentNode);}
 }
 function pdDrop(im){
-  const c=im.parentNode,r=c.parentNode;
-  c.remove();
-  if(r)[...r.children].forEach(x=>x.style.flexGrow='');
-  if(r)r.classList.remove('stack');
+  const c=im.closest('.pd-gi');if(!c)return;
+  const gg=c.parentNode;c.remove();pdLayout(gg);
+}
+function pdOpen(el){
+  const cells=[...el.parentNode.querySelectorAll('.pd-gi[data-i]')];
+  lbImgs=cells.map(c=>c.querySelector('img').getAttribute('src'));
+  lbOpen(cells.indexOf(el));
 }
 function openProj(id){
   const p=PROJS.find(x=>x.id===id);
@@ -3078,16 +3109,9 @@ function openProj(id){
   document.getElementById('wlv').style.display='none';
   const imgs=p.imgs||[];
   lbImgs=imgs.slice();
-  // Paired images get flex-grow = their aspect ratio, so both sit at the same height with no empty space under either
-  function gi(src,alt){return `<img src="${src}" alt="${alt}" loading="lazy" style="width:100%;height:auto;display:block" onload="pdFit(this)" onerror="pdDrop(this)">`;}
-  function cell(idx){return `<div class="pd-gi" onclick="lbOpen(${idx})">${gi(imgs[idx],p.name)}</div>`;}
-  let rows='';
-  for(let idx=0;idx<imgs.length;idx++){
-    if(idx%3===2||idx+1>=imgs.length){rows+=`<div class="pd-gr">${cell(idx)}</div>`;}
-    else{rows+=`<div class="pd-gr">${cell(idx)}${cell(idx+1)}</div>`;idx++;}
-  }
+  function gi(src,alt){return `<img src="${src}" alt="${alt}" loading="lazy" onload="pdFit(this)" onerror="pdDrop(this)">`;}
   const gallery=imgs.length
-    ? rows
+    ? imgs.map((src,idx)=>`<div class="pd-gi${PD_PORTRAIT.has(src)?' pt':''}" data-i="${idx}" onclick="pdOpen(this)">${gi(src,p.name)}<button class="pd-zoom" type="button" aria-label="Enlarge image"><span>⤢</span>Enlarge</button></div>`).join('')
     : `<div class="pd-gi full ph" data-label="${p.name}"></div>`;
   const envG=p.env.map(([l,v])=>`<div class="pd-ec"><div class="pd-el">${l}</div><div class="pd-ev">${v}</div></div>`).join('');
   const docs=p.docs||[];
@@ -3133,6 +3157,7 @@ function openProj(id){
         <div class="pd-nm">${p.nextMetric}</div>
       </div>
     </div>`;
+  pdLayout(wd.querySelector('.pd-gg'));
   wd.classList.add('on');
   window.scrollTo(0,0);
   renderPDFCovers();
