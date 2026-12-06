@@ -923,6 +923,31 @@ footer{background:var(--ink);border-top:0.5px solid var(--rule)}
 .pd-doc:hover{border-color:var(--green);background:var(--bg-3)}
 .pd-doc-icon{font-family:'DM Mono',monospace;font-size:0.42rem;letter-spacing:0.2em;color:var(--green);padding:0.18rem 0.4rem;border:0.5px solid var(--green);line-height:1.6}
 .pd-doc-name{font-family:'Cormorant Garamond',serif;font-size:0.85rem;font-weight:400;color:var(--ink-2);line-height:1.3;word-break:break-word}
+button.pd-doc{font:inherit;text-align:left;background:none;cursor:pointer;width:100%}
+.pd-doc-hint{font-family:'DM Mono',monospace;font-size:0.42rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-4);margin-top:auto}
+/* Document hover preview */
+#pdpop{position:fixed;z-index:250;width:260px;background:var(--bg);border:0.5px solid var(--rule);box-shadow:0 18px 50px rgba(13,27,46,0.18);padding:0.6rem;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(6px);transition:opacity 0.18s,transform 0.18s,visibility 0s 0.18s;-webkit-user-select:none;user-select:none}
+#pdpop.on{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity 0.18s,transform 0.18s}
+#pdpop .pp-img{display:block;width:100%;height:auto;max-height:300px;object-fit:contain;background:var(--bg-3);-webkit-user-drag:none}
+#pdpop .pp-none{display:none;padding:3rem 1rem;text-align:center;background:var(--bg-3);font-family:'DM Mono',monospace;font-size:0.5rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-4)}
+#pdpop.noimg .pp-img{display:none}
+#pdpop.noimg .pp-none{display:block}
+#pdpop .pp-name{font-family:'Cormorant Garamond',serif;font-size:0.95rem;line-height:1.3;color:var(--ink-2);margin:0.55rem 0 0.5rem}
+#pdpop .pp-open{display:block;width:100%;padding:0.65rem;background:var(--ink);color:var(--white);border:none;cursor:pointer;font-family:'DM Mono',monospace;font-size:0.52rem;letter-spacing:0.16em;text-transform:uppercase}
+#pdpop .pp-open:hover{background:var(--ink-2)}
+/* Document viewer (view only) */
+#pdv{display:none;position:fixed;inset:0;z-index:310;background:rgba(13,20,30,0.97);flex-direction:column;-webkit-user-select:none;user-select:none}
+#pdv.on{display:flex}
+.pdv-bar{display:flex;flex-wrap:wrap;align-items:center;gap:0.6rem 0.9rem;padding:0.9rem 1.5rem;border-bottom:0.5px solid rgba(255,255,255,0.08);font-family:'DM Mono',monospace;font-size:0.55rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.5)}
+.pdv-title{flex:1 1 220px;min-width:0;font-family:'Cormorant Garamond',serif;font-size:1.05rem;letter-spacing:0;text-transform:none;color:rgba(255,255,255,0.9);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pdv-btn{background:none;border:0.5px solid rgba(255,255,255,0.22);color:rgba(255,255,255,0.8);font:inherit;letter-spacing:inherit;text-transform:inherit;padding:0.45rem 0.7rem;cursor:pointer;transition:border-color 0.2s,color 0.2s}
+.pdv-btn:hover{border-color:rgba(255,255,255,0.7);color:#fff}
+.pdv-zoom{min-width:3.2em;text-align:center}
+.pdv-pages{flex:1;overflow:auto;padding:1.5rem;display:flex;flex-direction:column;align-items:center;gap:1rem}
+.pdv-page{flex:none;background:#fff;box-shadow:0 6px 30px rgba(0,0,0,0.45)}
+.pdv-page canvas{display:block;width:100%;height:100%;pointer-events:none}
+.pdv-msg{margin:auto;font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.5)}
+@media print{#pdv,#pdpop{display:none!important}}
 
 .pd-next{
   position:relative;overflow:hidden;cursor:pointer;
@@ -1556,6 +1581,24 @@ footer{background:var(--ink);border-top:0.5px solid var(--rule)}
   <button class="lb-btn" id="lb-prev" onclick="lbNav(-1)">← Prev</button>
   <img id="lb-img" src="" alt="">
   <button class="lb-btn" id="lb-next" onclick="lbNav(1)">Next →</button>
+</div>
+<div id="pdv" role="dialog" aria-modal="true" aria-label="Document viewer">
+  <div class="pdv-bar">
+    <span class="pdv-title"></span>
+    <span class="pdv-count"></span>
+    <button class="pdv-btn" type="button" onclick="pdvZoom(-0.25)" aria-label="Zoom out">−</button>
+    <span class="pdv-zoom">100%</span>
+    <button class="pdv-btn" type="button" onclick="pdvZoom(0.25)" aria-label="Zoom in">+</button>
+    <button class="pdv-btn" type="button" onclick="pdvZoom(0)">Fit</button>
+    <button class="pdv-btn" type="button" onclick="pdvClose()">Close ×</button>
+  </div>
+  <div class="pdv-pages"></div>
+</div>
+<div id="pdpop" role="dialog" aria-label="Document preview">
+  <img class="pp-img" alt="">
+  <div class="pp-none">Preview unavailable</div>
+  <div class="pp-name"></div>
+  <button class="pp-open" type="button">Open document →</button>
 </div>
 
 <!-- NAV -->
@@ -2386,7 +2429,7 @@ const PROJS=[
    env:[['Daylight Factor','2.8% achieved'],['Strategy','Passive solar'],['Analysis','Ladybug + Rhino'],['Orientation','S/N split']],
    hero:'image/8_yingyang_cover.pdf',
    imgs:['Projects/8_Ying%20Yang/8_Ying_Yang_001_1.2.png','Projects/8_Ying%20Yang/8_Ying_Yang_002_1.png','Projects/8_Ying%20Yang/8_Ying_Yang_003_Cover_Page.jpg','Projects/8_Ying%20Yang/8_Ying_Yang_004_Journey_through_space_002-01.jpg','Projects/8_Ying%20Yang/8_Ying_Yang_017_Journey_through_space_002-01.png','Projects/8_Ying%20Yang/8_Ying_Yang_005_Screen_Shot_2022-11-21_at_16.15.25_copy.jpg','Projects/8_Ying%20Yang/8_Ying_Yang_006_Screen_Shot_2022-11-21_at_16.15.25_copy.png','Projects/8_Ying%20Yang/8_Ying_Yang_020_Screen_Shot_2022-11-21_at_16.15.37.jpg','Projects/8_Ying%20Yang/8_Ying_Yang_007_Screen_Shot_2022-11-21_at_16.15.37.png','Projects/8_Ying%20Yang/8_Ying_Yang_008_Screen_Shot_2022-11-21_at_16.15.47.jpg','Projects/8_Ying%20Yang/8_Ying_Yang_021_Screen_Shot_2022-11-21_at_16.15.47.png','Projects/8_Ying%20Yang/8_Ying_Yang_009_Screen_Shot_2022-11-21_at_16.16.03.jpg','Projects/8_Ying%20Yang/8_Ying_Yang_010_Screen_Shot_2022-11-21_at_16.16.03.png','Projects/8_Ying%20Yang/8_Ying_Yang_011_Screenshot_2024-08-09_101940.png','Projects/8_Ying%20Yang/8_Ying_Yang_018_all_floors.jpg','Projects/8_Ying%20Yang/8_Ying_Yang_016_concept_montage.jpg','Projects/8_Ying%20Yang/8_Ying_Yang_022_des_concept_-01.png','Projects/8_Ying%20Yang/8_Ying_Yang_019_des_concept_Converted-01.png','Projects/8_Ying%20Yang/8_Ying_Yang_012_design_developement_1_yingyang..jpg','Projects/8_Ying%20Yang/8_Ying_Yang_013_systems_page.jpg','Projects/8_Ying%20Yang/8_Ying_Yang_014_technical_aspects-01.jpg','Projects/8_Ying%20Yang/8_Ying_Yang_015_technical_aspects-01.png'],
-   docs:['Projects/8_Ying Yang/8_Ying_Yang_027_BUILDING_SECTION.pdf','Projects/8_Ying Yang/8_Ying_Yang_023_1_100.pdf','Projects/8_Ying Yang/8_Ying_Yang_054_plan_1_200.pdf','Projects/8_Ying Yang/8_Ying_Yang_032_explo_axo.pdf','Projects/8_Ying Yang/8_Ying_Yang_029_Ying_and_yang_house.pdf','Projects/8_Ying Yang/8_Ying_Yang_037_spatial_seq.pdf','Projects/8_Ying Yang/8_Ying_Yang_033_micro_climate_sun_copy.pdf','Projects/8_Ying Yang/8_Ying_Yang_049_shadows.pdf','Projects/8_Ying Yang/8_Ying_Yang_050_wind.pdf','Projects/8_Ying Yang/8_Ying_Yang_028_PLan_change.pdf','Projects/8_Ying Yang/8_Ying_Yang_046_how_it_works.pdf','Projects/8_Ying Yang/8_Ying_Yang_042_section_1100_enviromental.pdf','Projects/8_Ying Yang/8_Ying_Yang_035_section_1_100_on_site_ai.pdf','Projects/8_Ying Yang/8_Ying_Yang_036_short_section_on_site_copy.pdf','Projects/8_Ying Yang/8_Ying_Yang_053_developement_stage_123.pdf','Projects/8_Ying Yang/8_Ying_Yang_038_des_dev_b4_2.pdf','Projects/8_Ying Yang/8_Ying_Yang_052_des_dev_b4.pdf','Projects/8_Ying Yang/8_Ying_Yang_047_park_royal.pdf','Projects/8_Ying Yang/8_Ying_Yang_048_perrache.pdf','Projects/8_Ying Yang/8_Ying_Yang_039_new_inspo.pdf','Projects/8_Ying Yang/8_Ying_Yang_041_JAques.pdf','Projects/8_Ying Yang/8_Ying_Yang_040_render.pdf','Projects/8_Ying Yang/8_Ying_Yang_055_vertical_garden.pdf','Projects/8_Ying Yang/8_Ying_Yang_030_cover_brief_page.pdf','Projects/8_Ying Yang/8_Ying_Yang_034_photos_intropage_copy.pdf','Projects/8_Ying Yang/8_Ying_Yang_024_2ndSebastian_Dawber_A2_180gsm_Universit_of_Westminster_dragged_4.pdf','Projects/8_Ying Yang/8_Ying_Yang_025_2ndSebastian_Dawber_A2_180gsm_Universit_of_Westminster_dragged_5.pdf','Projects/8_Ying Yang/8_Ying_Yang_026_2ndSebastian_Dawber_A2_180gsm_Universit_of_Westminster_dragged_7.pdf','Projects/8_Ying Yang/8_Ying_Yang_043_2ndSebastian_Dawber_A2_180gsm_Universit_of_Westminster_dragged_2.pdf','Projects/8_Ying Yang/8_Ying_Yang_044_2ndSebastian_Dawber_A2_180gsm_Universit_of_Westminster_dragged_6.pdf','Projects/8_Ying Yang/8_Ying_Yang_045_2ndSebastian_Dawber_A2_180gsm_Universit_of_Westminster_dragged.pdf','Projects/8_Ying Yang/8_Ying_Yang_051_winter_b4_copy.pdf','Projects/8_Ying Yang/8_Ying_Yang_031_coverimage_All_One_Axo.pdf'],
+   docs:['Projects/8_Ying Yang/8_Ying_Yang_027_BUILDING_SECTION.pdf','Projects/8_Ying Yang/8_Ying_Yang_023_1_100.pdf','Projects/8_Ying Yang/8_Ying_Yang_054_plan_1_200.pdf','Projects/8_Ying Yang/8_Ying_Yang_032_explo_axo.pdf','Projects/8_Ying Yang/8_Ying_Yang_029_Ying_and_yang_house.pdf','Projects/8_Ying Yang/8_Ying_Yang_037_spatial_seq.pdf','Projects/8_Ying Yang/8_Ying_Yang_033_micro_climate_sun_copy.pdf','Projects/8_Ying Yang/8_Ying_Yang_049_shadows.pdf','Projects/8_Ying Yang/8_Ying_Yang_050_wind.pdf','Projects/8_Ying Yang/8_Ying_Yang_028_PLan_change.pdf','Projects/8_Ying Yang/8_Ying_Yang_046_how_it_works.pdf','Projects/8_Ying Yang/8_Ying_Yang_042_section_1100_enviromental.pdf','Projects/8_Ying Yang/8_Ying_Yang_035_section_1_100_on_site_ai.pdf','Projects/8_Ying Yang/8_Ying_Yang_036_short_section_on_site_copy.pdf','Projects/8_Ying Yang/8_Ying_Yang_038_des_dev_b4_2.pdf','Projects/8_Ying Yang/8_Ying_Yang_052_des_dev_b4.pdf','Projects/8_Ying Yang/8_Ying_Yang_047_park_royal.pdf','Projects/8_Ying Yang/8_Ying_Yang_048_perrache.pdf','Projects/8_Ying Yang/8_Ying_Yang_039_new_inspo.pdf','Projects/8_Ying Yang/8_Ying_Yang_041_JAques.pdf','Projects/8_Ying Yang/8_Ying_Yang_040_render.pdf','Projects/8_Ying Yang/8_Ying_Yang_055_vertical_garden.pdf','Projects/8_Ying Yang/8_Ying_Yang_030_cover_brief_page.pdf','Projects/8_Ying Yang/8_Ying_Yang_034_photos_intropage_copy.pdf','Projects/8_Ying Yang/8_Ying_Yang_024_2ndSebastian_Dawber_A2_180gsm_Universit_of_Westminster_dragged_4.pdf','Projects/8_Ying Yang/8_Ying_Yang_025_2ndSebastian_Dawber_A2_180gsm_Universit_of_Westminster_dragged_5.pdf','Projects/8_Ying Yang/8_Ying_Yang_026_2ndSebastian_Dawber_A2_180gsm_Universit_of_Westminster_dragged_7.pdf','Projects/8_Ying Yang/8_Ying_Yang_043_2ndSebastian_Dawber_A2_180gsm_Universit_of_Westminster_dragged_2.pdf','Projects/8_Ying Yang/8_Ying_Yang_044_2ndSebastian_Dawber_A2_180gsm_Universit_of_Westminster_dragged_6.pdf','Projects/8_Ying Yang/8_Ying_Yang_045_2ndSebastian_Dawber_A2_180gsm_Universit_of_Westminster_dragged.pdf','Projects/8_Ying Yang/8_Ying_Yang_051_winter_b4_copy.pdf','Projects/8_Ying Yang/8_Ying_Yang_031_coverimage_All_One_Axo.pdf'],
    nextId:'schold',nextName:'Schold',nextMetric:'Adaptive structure — climate responsive'},
   {id:'schold',name:'Schold',sub:'Temporary School — Adaptive Structure',
    year:'2017–2018',type:'Academic',loc:'London · Year 2 Studio',
@@ -3115,7 +3158,8 @@ function openProj(id){
     : `<div class="pd-gi full ph" data-label="${p.name}"></div>`;
   const envG=p.env.map(([l,v])=>`<div class="pd-ec"><div class="pd-el">${l}</div><div class="pd-ev">${v}</div></div>`).join('');
   const docs=p.docs||[];
-  const docsHtml=docs.length?`<div class="pd-docs"><div class="pd-docs-hdr">// Documents</div><div class="pd-docs-grid">${docs.map(src=>`<a class="pd-doc" href="${src}" target="_blank" rel="noopener"><span class="pd-doc-icon">PDF</span><span class="pd-doc-name">${docLabel(src)}</span></a>`).join('')}</div></div>`:'';
+  // Documents open in the on-site viewer (view only); hovering a card shows a first-page preview with an Open button
+  const docsHtml=docs.length?`<div class="pd-docs"><div class="pd-docs-hdr">// Documents</div><div class="pd-docs-grid">${docs.map(src=>`<button type="button" class="pd-doc" data-src="${src}" onmouseenter="ppShow(this)" onmouseleave="ppHide()" onfocus="ppShow(this)" onblur="ppHide()" onclick="ppClick(this,event)"><span class="pd-doc-icon">PDF</span><span class="pd-doc-name">${docLabel(src)}</span><span class="pd-doc-hint">Preview · Open</span></button>`).join('')}</div></div>`:'';
   const wd=document.getElementById('wd');
   wd.innerHTML=`
     <div class="status" style="border-top:0.5px solid var(--rule)">
@@ -3218,6 +3262,139 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowLeft')lbNav(-1);
   if(e.key==='ArrowRight')lbNav(1);
 });
+
+// ── DOCUMENTS: hover preview + view-only viewer ─────────────────
+// Previews are small first-page JPGs in doc-previews/ (same base name as the PDF).
+// The viewer draws pages with pdf.js onto canvases: no download/print button, right-click and Ctrl+S/P blocked.
+// This discourages saving; it cannot make a file that is on the web impossible to copy.
+function ppPreviewSrc(src){return 'doc-previews/'+decodeURIComponent(src.split('/').pop()).replace(/\.pdf$/i,'.jpg');}
+let ppCard=null,ppTimer=0,ppType='mouse';
+document.addEventListener('pointerdown',e=>{ppType=e.pointerType||'mouse';},true);
+function ppShow(card){
+  clearTimeout(ppTimer);
+  const pop=document.getElementById('pdpop'),src=card.dataset.src;
+  if(ppCard!==card){
+    ppCard=card;
+    pop.classList.remove('noimg');
+    const im=pop.querySelector('.pp-img');
+    im.onerror=()=>pop.classList.add('noimg');
+    im.src=ppPreviewSrc(src);
+    pop.querySelector('.pp-name').textContent=docLabel(src);
+    pop.querySelector('.pp-open').onclick=()=>pdvOpen(src,docLabel(src));
+  }
+  const r=card.getBoundingClientRect(),w=260,ph=Math.min(pop.offsetHeight||380,420);
+  const left=Math.max(8,Math.min(r.left,innerWidth-w-8));
+  const top=r.top>ph+12?r.top-ph-8:Math.min(r.bottom+8,innerHeight-ph-8);
+  pop.style.left=left+'px';pop.style.top=Math.max(8,top)+'px';
+  pop.classList.add('on');
+}
+function ppHide(now){
+  clearTimeout(ppTimer);
+  const go=()=>{document.getElementById('pdpop').classList.remove('on');ppCard=null;};
+  if(now===true)go();else ppTimer=setTimeout(go,180);
+}
+function ppClick(card,e){
+  // touch: a tap shows the preview and its Open button; mouse click or keyboard Enter opens straight away
+  if(ppType==='touch'&&e&&e.detail!==0){ppShow(card);return;}
+  pdvOpen(card.dataset.src,docLabel(card.dataset.src));
+}
+(function(){
+  const pop=document.getElementById('pdpop');
+  pop.addEventListener('mouseenter',()=>clearTimeout(ppTimer));
+  pop.addEventListener('mouseleave',()=>ppHide());
+  pop.addEventListener('contextmenu',e=>e.preventDefault());
+  window.addEventListener('scroll',()=>{if(pop.classList.contains('on'))ppHide(true);},{passive:true});
+  document.addEventListener('pointerdown',e=>{if(pop.classList.contains('on')&&!pop.contains(e.target)&&!e.target.closest('.pd-doc'))ppHide(true);});
+})();
+
+const pdv={doc:null,zoom:1,ratio:1.414,obs:null,task:0};
+function pdvEl(s){return document.querySelector('#pdv '+s);}
+function pdvOpen(src,label){
+  ppHide(true);
+  const v=document.getElementById('pdv'),pages=pdvEl('.pdv-pages');
+  pdvEl('.pdv-title').textContent=label||'';
+  pdvEl('.pdv-count').textContent='';
+  pages.innerHTML='<div class="pdv-msg">Loading document…</div>';
+  v.classList.add('on');document.documentElement.style.overflow='hidden';
+  const task=++pdv.task;pdv.zoom=1;
+  ensurePDFJS(()=>{
+    pdfjsLib.getDocument({url:src,disableAutoFetch:true,disableStream:false}).promise
+      .then(doc=>{
+        if(task!==pdv.task){doc.destroy();return;}
+        pdv.doc=doc;
+        return doc.getPage(1).then(p=>{const vp=p.getViewport({scale:1});pdv.ratio=vp.height/vp.width;pdvBuild();});
+      })
+      .catch(()=>{if(task===pdv.task)pages.innerHTML='<div class="pdv-msg">This document couldn’t be loaded</div>';});
+  });
+}
+function pdvBuild(){
+  const pages=pdvEl('.pdv-pages'),n=pdv.doc.numPages;
+  pages.innerHTML='';
+  pdvEl('.pdv-count').textContent=n+(n>1?' pages':' page');
+  for(let i=1;i<=n;i++){const d=document.createElement('div');d.className='pdv-page';d.dataset.n=i;d.dataset.ratio=pdv.ratio;pages.appendChild(d);}
+  pdvSize();
+}
+function pdvSize(){
+  const pages=pdvEl('.pdv-pages');
+  const w=Math.round(Math.min(pages.clientWidth-48,1100)*pdv.zoom);
+  pages.querySelectorAll('.pdv-page').forEach(d=>{d.style.width=w+'px';d.style.height=Math.round(w*d.dataset.ratio)+'px';});
+  pdvEl('.pdv-zoom').textContent=Math.round(pdv.zoom*100)+'%';
+  if(pdv.obs)pdv.obs.disconnect();
+  // render pages near the view, free the canvases of pages far away
+  pdv.obs=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?pdvRender(e.target):pdvClear(e.target)),{root:pages,rootMargin:'800px 0px'});
+  pages.querySelectorAll('.pdv-page').forEach(d=>pdv.obs.observe(d));
+}
+function pdvRender(d){
+  const w=parseFloat(d.style.width);
+  if(+d.dataset.w===w)return;
+  d.dataset.w=w;
+  const task=pdv.task;
+  pdv.doc.getPage(+d.dataset.n).then(page=>{
+    if(task!==pdv.task||+d.dataset.w!==w)return;
+    const base=page.getViewport({scale:1}),ratio=base.height/base.width;
+    if(Math.abs(ratio-d.dataset.ratio)>0.001){d.dataset.ratio=ratio;d.style.height=Math.round(w*ratio)+'px';}
+    let scale=w*Math.min(window.devicePixelRatio||1,2)/base.width;
+    const maxPx=16e6;if(base.width*base.height*scale*scale>maxPx)scale=Math.sqrt(maxPx/(base.width*base.height));
+    const vp=page.getViewport({scale}),c=document.createElement('canvas');
+    c.width=Math.floor(vp.width);c.height=Math.floor(vp.height);
+    return page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise.then(()=>{
+      if(task!==pdv.task||+d.dataset.w!==w){c.width=c.height=0;return;}
+      d.querySelectorAll('canvas').forEach(o=>{o.width=o.height=0;o.remove();});
+      d.appendChild(c);
+    });
+  }).catch(()=>{});
+}
+function pdvClear(d){delete d.dataset.w;d.querySelectorAll('canvas').forEach(o=>{o.width=o.height=0;o.remove();});}
+function pdvZoom(step){
+  if(!pdv.doc)return;
+  const pages=pdvEl('.pdv-pages'),mid=(pages.scrollTop+pages.clientHeight/2)/Math.max(1,pages.scrollHeight);
+  pdv.zoom=step===0?1:Math.min(4,Math.max(0.5,Math.round((pdv.zoom+step)*100)/100));
+  pdvSize();
+  pages.scrollTop=mid*pages.scrollHeight-pages.clientHeight/2;
+}
+function pdvClose(){
+  document.getElementById('pdv').classList.remove('on');
+  document.documentElement.style.overflow='';
+  pdv.task++;
+  if(pdv.obs){pdv.obs.disconnect();pdv.obs=null;}
+  if(pdv.doc){pdv.doc.destroy();pdv.doc=null;}
+  pdvEl('.pdv-pages').innerHTML='';
+}
+(function(){
+  const v=document.getElementById('pdv');
+  v.addEventListener('contextmenu',e=>e.preventDefault());
+  v.addEventListener('dragstart',e=>e.preventDefault());
+  let rt=0;
+  window.addEventListener('resize',()=>{if(!v.classList.contains('on')||!pdv.doc)return;clearTimeout(rt);rt=setTimeout(pdvSize,200);});
+  document.addEventListener('keydown',e=>{
+    const open=v.classList.contains('on');
+    if(e.key==='Escape'){if(open)pdvClose();ppHide(true);}
+    if(!open)return;
+    if((e.ctrlKey||e.metaKey)&&/^[sp]$/i.test(e.key)){e.preventDefault();return;}
+    if(e.key==='+'||e.key==='=')pdvZoom(0.25);
+    if(e.key==='-')pdvZoom(-0.25);
+  });
+})();
 
 // Mobile menu
 function mobMenu(){
