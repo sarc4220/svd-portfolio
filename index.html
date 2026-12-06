@@ -898,7 +898,11 @@ footer{background:var(--ink);border-top:0.5px solid var(--rule)}
 .pd-ev{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:400;color:var(--green)}
 
 .pd-gal{padding:3rem 2.5rem}
-.pd-gg{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.pd-gg{display:flex;flex-direction:column;gap:1rem}
+.pd-gr{display:flex;gap:1rem;align-items:flex-start}
+.pd-gr .pd-gi{flex:1 1 0;min-width:0}
+.pd-gr.stack{flex-direction:column;align-items:stretch}
+.pd-gr.stack .pd-gi{flex:none}
 .pd-gp{display:contents}
 .pd-gi{cursor:zoom-in;background-color:var(--bg-3);background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:30px 30px}
 .pd-gi-i{transition:filter 0.3s}
@@ -1532,7 +1536,9 @@ footer{background:var(--ink);border-top:0.5px solid var(--rule)}
   .pss-dots{flex-direction:row;top:auto;bottom:1rem;left:50%;transform:translateX(-50%)}
   .pd-hero{height:45vh}
   .pd-env{grid-template-columns:1fr}
-  .pd-gg{grid-template-columns:1fr;gap:0.75rem}
+  .pd-gg,.pd-gr{gap:0.75rem}
+  .pd-gr{flex-direction:column;align-items:stretch}
+  .pd-gr .pd-gi{flex:none}
   .pr-thumb{width:120px;height:88px}
 }
 </style>
@@ -2319,7 +2325,7 @@ const PROJS=[
    desc:'Taking the modular housing language from the thesis and adapting it for a single-person 37sqm dwelling. The compact footprint demanded maximum efficiency — every square metre analysed for daylighting, thermal performance, and spatial quality.\n\nIES VE thermal modelling drove the envelope specification. The result achieves U-value 0.15 W/m²K across the primary envelope while maintaining generous ceiling heights and natural cross-ventilation.',
    env:[['Floor Area','37m²'],['U-value','0.15 W/m²K'],['Ventilation','Natural cross'],['Analysis','IES VE']],
    hero:'image/3_offgrid_cover.jpg',
-   imgs:['image/3_offgrid_cover.jpg','Projects/3_Offgrid/3_Offgrid_001_Bedroom.jpg','Projects/3_Offgrid/3_Offgrid_004_Final_back_to_basics_drawings.jpg','Projects/3_Offgrid/3_Offgrid_005_Site.jpg','Projects/3_Offgrid/3_Offgrid_006_bathroom2.jpg','Projects/3_Offgrid/3_Offgrid_007_coverimage_top_view.jpg','Projects/3_Offgrid/3_Offgrid_008_exterior_side.jpg','Projects/3_Offgrid/3_Offgrid_009_living_room.jpg','Projects/3_Offgrid/3_Offgrid_010_network_map.jpg','Projects/3_Offgrid/3_Offgrid_011_side_section_shadows.png','Projects/3_Offgrid/3_Offgrid_012_top_section.png','Projects/3_Offgrid/3_Offgrid_002_D5_Image_20230215_032422.png','Projects/3_Offgrid/3_Offgrid_003_D5_Image_20230314_063250.png','Projects/3_Offgrid/D5_Image_20230314_063554.jpg'],
+   imgs:['image/3_offgrid_cover.jpg','Projects/3_Offgrid/3_Offgrid_001_Bedroom.jpg','Projects/3_Offgrid/3_Offgrid_004_Final_back_to_basics_drawings.jpg','Projects/3_Offgrid/3_Offgrid_005_Site.jpg','Projects/3_Offgrid/3_Offgrid_006_bathroom2.jpg','Projects/3_Offgrid/3_Offgrid_007_coverimage_top_view.jpg','Projects/3_Offgrid/3_Offgrid_008_exterior_side.jpg','Projects/3_Offgrid/3_Offgrid_009_living_room.jpg','Projects/3_Offgrid/3_Offgrid_010_network_map.jpg','Projects/3_Offgrid/3_Offgrid_011_side_section_shadows.png','Projects/3_Offgrid/3_Offgrid_012_top_section.png','Projects/3_Offgrid/3_Offgrid_002_D5_Image_20230215_032422.png','Projects/3_Offgrid/3_Offgrid_003_D5_Image_20230314_063250.png'],
    docs:[],
    nextId:'coliving',nextName:'Coliving',nextMetric:'7-day live brief — single submission'},
   {id:'coliving',name:'Coliving',sub:'Live Internship Brief — 7 Days',
@@ -2330,7 +2336,7 @@ const PROJS=[
    desc:'Introduction work for work experience. The project explored how a co-working environment for creative professionals could feel collegiate rather than corporate, using material warmth and spatial hierarchy to create distinct zones for focused work, collaboration, and informal interaction.\n\nCompleted and submitted within the 7-day window. The proposal demonstrated coherent architectural concept, technical drawings, and rendered visualisations under real professional time pressure.',
    env:[['Deadline','7 days'],['Submission','1 package'],['Client','EPA Studio'],['Type','Co-living']],
    hero:'image/4_coliving_cover.jpg',
-   imgs:['image/4_coliving_cover.jpg','Projects/4_co_living/4_co_living_001_1.jpg','Projects/4_co_living/4_co_living_002_6.jpg','Projects/4_co_living/4_co_living_003_Axonometric.jpg','Projects/4_co_living/4_co_living_004_Design_developement.png','Projects/4_co_living/4_co_living_005_Micro_analysis.jpg','Projects/4_co_living/4_co_living_006_Precedents.jpg','Projects/4_co_living/4_co_living_007_coverimage_7.jpg','Projects/4_co_living/4_co_living_008_macro_analysis.jpg','Projects/4_co_living/3.jpg','Projects/4_co_living/4%20people%20edit.jpg','Projects/4_co_living/Design%20developement.jpg'],
+   imgs:['image/4_coliving_cover.jpg','Projects/4_co_living/4_co_living_001_1.jpg','Projects/4_co_living/4_co_living_002_6.jpg','Projects/4_co_living/4_co_living_003_Axonometric.jpg','Projects/4_co_living/4_co_living_004_Design_developement.png','Projects/4_co_living/4_co_living_005_Micro_analysis.jpg','Projects/4_co_living/4_co_living_006_Precedents.jpg','Projects/4_co_living/4_co_living_007_coverimage_7.jpg','Projects/4_co_living/4_co_living_008_macro_analysis.jpg'],
    docs:['Projects/4_co_living/4_co_living_009_EPA_Sebastian_Dawber_Interview_submission_dragged.pdf'],
    nextId:'landscape',nextName:'Landscape',nextMetric:'Site survey — landscape analysis'},
   {id:'landscape',name:'Landscape',sub:'Landscape Introduction Course',
@@ -2363,7 +2369,7 @@ const PROJS=[
    desc:'The aim of this design is to produce a space that is easy to navigate through, whilst still giving space to a number of elements. Combining materials that are opposite in nature into one space to show the unification of timber and concrete and how they can coexist.\n\nLighting became a crucial part of the design. Various window configurations were tested to bring sufficient natural light into spaces that don\'t receive direct sun. Techniques including top window lighting and strategic window placement resolved the brief.',
    env:[['Year','Year 1 Studio'],['Materials','Timber + concrete'],['Method','Shadow testing'],['Output','Physical model']],
    hero:'image/7_together_cover.jpg',
-   imgs:['image/7_together_cover.jpg','Projects/7_Together/7_Together_001_IMG_6960_2.jpg','Projects/7_Together/7_Together_002_IMG_6961_2.jpg','Projects/7_Together/7_Together_003_IMG_6962_2.jpg','Projects/7_Together/7_Together_004_Photo_05-03-2018_16_36_551.jpg','Projects/7_Together/7_Together_005_Photo_09-03-2018_15_04_411.jpg','Projects/7_Together/7_Together_006_Photo_09-03-2018_15_13_221.jpg','Projects/7_Together/7_Together_007_Photo_19-03-2018_12_58_22.jpg','Projects/7_Together/7_Together_008_Photo_28-03-2018_12_58_19.jpg','Projects/7_Together/7_Together_009_Scan_1.jpeg','Projects/7_Together/7_Together_010_Scan_2.jpeg','Projects/7_Together/7_Together_011_Scan_3.jpeg','Projects/7_Together/7_Together_012_Scan_4.jpeg','Projects/7_Together/7_Together_013_Scan_5.jpeg','Projects/7_Together/7_Together_014_Scan.jpeg','Projects/7_Together/7_Together_015_Screen_Shot_2022-11-21_at_15.57.27.jpg','Projects/7_Together/7_Together_016_Screen_Shot_2022-11-21_at_15.57.37.jpg','Projects/7_Together/7_Together_017_Screen_Shot_2022-11-21_at_16.08.54.jpg','Projects/7_Together/7_Together_018_Screen_Shot_2022-11-21_at_16.09.03.jpg','Projects/7_Together/7_Together_019_Screen_Shot_2022-11-21_at_16.09.13.jpg','Projects/7_Together/7_Together_020_Screen_Shot_2022-11-21_at_16.09.20.jpg','Projects/7_Together/7_Together_021_Screen_Shot_2022-11-21_at_16.09.32.jpg','Projects/7_Together/7_Together_022_Screen_Shot_2022-11-21_at_16.09.46.jpg','Projects/7_Together/7_Together_023_Screen_Shot_2022-11-21_at_16.09.56.jpg','Projects/7_Together/7_Together_024_Screen_Shot_2022-11-21_at_16.10.03.jpg','Projects/7_Together/7_Together_025_coverimage_Photo_09-03-2018_15_04_31.jpg','Projects/7_Together/7_Together_026_molds_design_ideation_year_2-01.jpg','Projects/7_Together/IMG_6960.jpg','Projects/7_Together/IMG_6961.jpg','Projects/7_Together/IMG_6962.jpg'],
+   imgs:['image/7_together_cover.jpg','Projects/7_Together/7_Together_001_IMG_6960_2.jpg','Projects/7_Together/7_Together_002_IMG_6961_2.jpg','Projects/7_Together/7_Together_003_IMG_6962_2.jpg','Projects/7_Together/7_Together_004_Photo_05-03-2018_16_36_551.jpg','Projects/7_Together/7_Together_005_Photo_09-03-2018_15_04_411.jpg','Projects/7_Together/7_Together_006_Photo_09-03-2018_15_13_221.jpg','Projects/7_Together/7_Together_007_Photo_19-03-2018_12_58_22.jpg','Projects/7_Together/7_Together_008_Photo_28-03-2018_12_58_19.jpg','Projects/7_Together/7_Together_009_Scan_1.jpeg','Projects/7_Together/7_Together_010_Scan_2.jpeg','Projects/7_Together/7_Together_011_Scan_3.jpeg','Projects/7_Together/7_Together_012_Scan_4.jpeg','Projects/7_Together/7_Together_013_Scan_5.jpeg','Projects/7_Together/7_Together_014_Scan.jpeg','Projects/7_Together/7_Together_015_Screen_Shot_2022-11-21_at_15.57.27.jpg','Projects/7_Together/7_Together_016_Screen_Shot_2022-11-21_at_15.57.37.jpg','Projects/7_Together/7_Together_017_Screen_Shot_2022-11-21_at_16.08.54.jpg','Projects/7_Together/7_Together_018_Screen_Shot_2022-11-21_at_16.09.03.jpg','Projects/7_Together/7_Together_019_Screen_Shot_2022-11-21_at_16.09.13.jpg','Projects/7_Together/7_Together_020_Screen_Shot_2022-11-21_at_16.09.20.jpg','Projects/7_Together/7_Together_021_Screen_Shot_2022-11-21_at_16.09.32.jpg','Projects/7_Together/7_Together_022_Screen_Shot_2022-11-21_at_16.09.46.jpg','Projects/7_Together/7_Together_023_Screen_Shot_2022-11-21_at_16.09.56.jpg','Projects/7_Together/7_Together_024_Screen_Shot_2022-11-21_at_16.10.03.jpg','Projects/7_Together/7_Together_025_coverimage_Photo_09-03-2018_15_04_31.jpg','Projects/7_Together/7_Together_026_molds_design_ideation_year_2-01.jpg'],
    docs:[],
    nextId:'yingyang',nextName:'Ying Yang',nextMetric:'Daylight factor — 2.8% achieved'},
   {id:'yingyang',name:'Ying Yang',sub:'Artist Housing — Passive Light Strategy',
@@ -3047,18 +3053,41 @@ function docLabel(path){
 
 // Project detail
 let lbImgs=[],lbIdx=0;
+// Gallery pairs: size each image by its aspect ratio so both share one height (no empty space under the shorter one).
+// If one image would end up very narrow (a tall sheet next to a wide render), stack the pair instead.
+function pdFit(im){
+  im.classList.add('img-loaded');
+  const c=im.parentNode,r=c.parentNode;
+  if(!r||r.children.length<2)return;
+  c.dataset.ar=im.naturalWidth/im.naturalHeight;
+  const ars=[...r.children].map(x=>parseFloat(x.dataset.ar));
+  if(ars.some(isNaN))return;
+  if(Math.min(...ars)/(ars[0]+ars[1])<0.28){r.classList.add('stack');return;}
+  [...r.children].forEach((x,k)=>x.style.flexGrow=ars[k]);
+}
+function pdDrop(im){
+  const c=im.parentNode,r=c.parentNode;
+  c.remove();
+  if(r)[...r.children].forEach(x=>x.style.flexGrow='');
+  if(r)r.classList.remove('stack');
+}
 function openProj(id){
   const p=PROJS.find(x=>x.id===id);
   if(!p) return;
   go('work');
   document.getElementById('wlv').style.display='none';
   const imgs=p.imgs||[];
-  function gi(src,alt){return `<img src="${src}" alt="${alt}" loading="lazy" style="width:100%;height:auto;display:block" onload="this.classList.add('img-loaded')" onerror="this.style.display='none'">`;}
+  lbImgs=imgs.slice();
+  // Paired images get flex-grow = their aspect ratio, so both sit at the same height with no empty space under either
+  function gi(src,alt){return `<img src="${src}" alt="${alt}" loading="lazy" style="width:100%;height:auto;display:block" onload="pdFit(this)" onerror="pdDrop(this)">`;}
+  function cell(idx){return `<div class="pd-gi" onclick="lbOpen(${idx})">${gi(imgs[idx],p.name)}</div>`;}
+  let rows='';
+  for(let idx=0;idx<imgs.length;idx++){
+    if(idx%3===2||idx+1>=imgs.length){rows+=`<div class="pd-gr">${cell(idx)}</div>`;}
+    else{rows+=`<div class="pd-gr">${cell(idx)}${cell(idx+1)}</div>`;idx++;}
+  }
   const gallery=imgs.length
-    ? imgs.map((src,idx)=>{
-        const full=(idx%3===2);
-        return `<div class="pd-gi${full?' full':''}">${gi(src,p.name)}</div>`;
-      }).join('')
+    ? rows
     : `<div class="pd-gi full ph" data-label="${p.name}"></div>`;
   const envG=p.env.map(([l,v])=>`<div class="pd-ec"><div class="pd-el">${l}</div><div class="pd-ev">${v}</div></div>`).join('');
   const docs=p.docs||[];
@@ -3154,6 +3183,7 @@ function initFI(){
 initFI();
 
 // Lightbox
+function lbOpen(i){if(!lbImgs.length)return;lbIdx=i;document.getElementById('lb-img').src=lbImgs[lbIdx];document.getElementById('lb').classList.add('on')}
 function lbClose(){document.getElementById('lb').classList.remove('on')}
 function lbNav(d){lbIdx=(lbIdx+d+lbImgs.length)%lbImgs.length;document.getElementById('lb-img').src=lbImgs[lbIdx]}
 document.getElementById('lb').addEventListener('click',function(e){if(e.target===this)lbClose()});
